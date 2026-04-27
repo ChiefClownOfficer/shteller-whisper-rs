@@ -1,0 +1,36 @@
+[package]
+name = "shteller-whisper-rs"
+version = "0.1.0"
+description = "Apple-style desktop transcription client"
+authors = ["Chief Clown <chiefclownofficer@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/chiefclownofficer/shteller-whisper-rs"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "shteller_whisper_rs_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-store = "2"
+tauri-plugin-window-vibrancy = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+parking_lot = "0.12"
+global-hotkey = "0.6"
+cpal = "0.15"
+hound = "3.5"
+reqwest = { version = "0.12", default-features = false, features = ["multipart", "json", "rustls-tls"] }
+keyring = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[features]
+# this feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
